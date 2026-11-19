@@ -2,31 +2,76 @@
 
 namespace Database\Seeders;
 
+use App\Models\Orders;
 use App\Models\Pengguna;
 use App\Models\Pengiriman;
-use App\Models\TransaksiPenjualan;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PengirimanSeeder extends Seeder
 {
     public function run(): void
     {
-        $penjualanList = TransaksiPenjualan::where('status_transaksi', '!=', 'batal')->take(20)->get();
-        $kurirIds = Pengguna::where('peran', 'kurir')->pluck('id_pengguna')->all();
+        ini_set('memory_limit', '-1');
+        DB::disableQueryLog();
 
-        if ($penjualanList->isEmpty() || empty($kurirIds)) {
+        // ================================================================
+        // SILAKAN UBAH JUMLAH DATA DUMMY PENGIRIMAN DI SINI:
+        // ================================================================
+        $total = 100; // Tinggal ubah angka ini sesuka Anda
+        // ================================================================
+
+        // Ambil order yang belum memiliki pengiriman
+        $usedOrderIds = Pengiriman::pluck('id_penjualan')->all();
+        $availableOrderIds = Orders::whereNotIn('id_penjualan', $usedOrderIds)
+            ->where('status_transaksi', '!=', 'batal')
+            ->take($total)
+            ->pluck('id_penjualan')
+            ->all();
+
+        if (empty($availableOrderIds)) {
+            $this->command->error('Tidak ada order yang tersedia untuk dibuatkan pengiriman. Pastikan seeder OrderSeeder sudah dijalankan!');
+
             return;
         }
 
-        foreach ($penjualanList as $index => $penjualan) {
-            Pengiriman::create([
-                'id_penjualan' => $penjualan->id_penjualan,
-                'id_kurir' => fake()->randomElement($kurirIds),
-                'alamat_tujuan' => fake()->address(),
-                'nomor_resi' => 'RESI-'.now()->format('Ymd').'-'.sprintf('%04d', $index + 1),
-                'tanggal_kirim' => $penjualan->tanggal_penjualan,
-                'status_pengiriman' => fake()->randomElement(['diproses', 'dikirim', 'terkirim', 'gagal']),
-            ]);
+        $kurirIds = Pengguna::where('peran', 'kurir')->pluck('id_pengguna')->all();
+        if (empty($kurirIds)) {
+            $kurirIds = Pengguna::pluck('id_pengguna')->all();
         }
+
+        $faker = Faker::create('id_ID');
+        $actualTotal = min(count($availableOrderIds), $total);
+
+        $this->command->info("Menambahkan {$actualTotal} data Pengiriman...");
+        $bar = $this->command->getOutput()->createProgressBar($actualTotal);
+        $bar->start();
+
+        $chunkSize = 2500;
+        $orderChunks = array_chunk($availableOrderIds, $chunkSize);
+
+        foreach ($orderChunks as $chunk) {
+            $batch = [];
+            foreach ($chunk as $idPenjualan) {
+                $status = $faker->randomElement(['diproses', 'dikirim', 'terkirim', 'terkirim']);
+                $batch[] = [
+                    'id_penjualan' => $idPenjualan,
+                    'id_kurir' => ! empty($kurirIds) ? $kurirIds[array_rand($kurirIds)] : null,
+                    'alamat_tujuan' => $faker->address(),
+                    'nomor_resi' => 'RESI-DC-'.strtoupper($faker->bothify('##??####')),
+                    'tanggal_kirim' => $status !== 'diproses' ? $faker->dateTimeBetween('-1 months', 'now')->format('Y-m-d H:i:s') : null,
+                    'status_pengiriman' => $status,
+                ];
+            }
+
+            DB::table('pengiriman')->insert($batch);
+            unset($batch);
+            $bar->advance(count($chunk));
+        }
+
+        $bar->finish();
+        $this->command->newLine();
+        $this->command->info('Sukses! Total data pengiriman sekarang: '.Pengiriman::count());
     }
 }

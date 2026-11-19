@@ -3,15 +3,23 @@
 namespace Database\Seeders;
 
 use App\Models\Pengguna;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class PenggunaSeeder extends Seeder
 {
     public function run(): void
     {
-        ini_set('memory_limit', '1024M');
-        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        DB::disableQueryLog();
+
+        // ================================================================
+        // SILAKAN UBAH JUMLAH DATA PELANGGAN DI SINI:
+        // ================================================================
+        $totalPelanggan = 100000; // Tinggal ubah angka ini sesuka Anda
+        // ================================================================
 
         $defaultPassword = Hash::make('password');
 
@@ -60,28 +68,49 @@ class PenggunaSeeder extends Seeder
             ]
         );
 
-        // Tambah staf kasir dan kurir tambahan menggunakan factory
-        Pengguna::factory()->count(10)->create(['peran' => 'kasir']);
-        Pengguna::factory()->count(10)->create(['peran' => 'kurir']);
+        // Tambah staf kasir dan kurir tambahan menggunakan factory jika belum ada
+        if (Pengguna::where('peran', 'kasir')->count() < 10) {
+            Pengguna::factory()->count(10)->create(['peran' => 'kasir']);
+        }
+        if (Pengguna::where('peran', 'kurir')->count() < 10) {
+            Pengguna::factory()->count(10)->create(['peran' => 'kurir']);
+        }
 
-        // 100.000 data pelanggan (di-insert secara batch per 2.500 agar selesai dalam beberapa detik dan aman dari memory limit)
-        $total = 100000;
+        // Seeding data pelanggan dengan sistem batch insert
+        $this->command->info("Menambahkan {$totalPelanggan} data Pelanggan...");
+        $bar = $this->command->getOutput()->createProgressBar($totalPelanggan);
+        $bar->start();
+
         $chunkSize = 2500;
+        $remaining = $totalPelanggan;
+        $counter = Pengguna::max('id_pengguna') ?? 0;
+        $faker = Faker::create('id_ID');
 
-        for ($i = 0; $i < ($total / $chunkSize); $i++) {
+        while ($remaining > 0) {
+            $currentChunk = min($chunkSize, $remaining);
             $data = [];
-            for ($j = 0; $j < $chunkSize; $j++) {
-                $uniqueNum = ($i * $chunkSize) + $j + 1;
+
+            for ($j = 0; $j < $currentChunk; $j++) {
+                $counter++;
                 $data[] = [
-                    'nama_lengkap' => fake()->name(),
-                    'username' => 'user'.$uniqueNum.'_'.fake()->userName(),
+                    'nama_lengkap' => $faker->name(),
+                    'username' => 'user'.$counter.'_'.$faker->unique()->lexify('????'),
                     'password' => $defaultPassword,
                     'peran' => 'pelanggan',
-                    'no_telepon' => fake()->phoneNumber(),
-                    'alamat' => fake()->address(),
+                    'no_telepon' => '08'.$faker->numerify('##########'),
+                    'alamat' => $faker->address(),
                 ];
             }
-            Pengguna::insert($data);
+
+            DB::table('pengguna')->insert($data);
+            unset($data);
+
+            $bar->advance($currentChunk);
+            $remaining -= $currentChunk;
         }
+
+        $bar->finish();
+        $this->command->newLine();
+        $this->command->info('Sukses! Total data pengguna sekarang: '.Pengguna::count());
     }
 }

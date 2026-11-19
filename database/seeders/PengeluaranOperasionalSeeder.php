@@ -4,49 +4,67 @@ namespace Database\Seeders;
 
 use App\Models\PengeluaranOperasional;
 use App\Models\Pengguna;
+use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class PengeluaranOperasionalSeeder extends Seeder
 {
     public function run(): void
     {
-        $adminIds = Pengguna::whereIn('peran', ['admin', 'pemilik'])->pluck('id_pengguna')->all();
+        ini_set('memory_limit', '-1');
+        DB::disableQueryLog();
 
+        // ================================================================
+        // SILAKAN UBAH JUMLAH DATA DUMMY PENGELUARAN DI SINI:
+        // ================================================================
+        $total = 100; // Tinggal ubah angka ini sesuka Anda
+        // ================================================================
+
+        $adminIds = Pengguna::whereIn('peran', ['admin', 'pemilik'])->pluck('id_pengguna')->all();
         if (empty($adminIds)) {
             $adminIds = Pengguna::pluck('id_pengguna')->all();
         }
 
         if (empty($adminIds)) {
+            $this->command->error('Tabel pengguna masih kosong!');
+
             return;
         }
 
-        $pengeluaranList = [
-            ['jenis_pengeluaran' => 'listrik', 'nominal' => 2450000, 'keterangan' => 'Tagihan listrik toko, lampu etalase, dan AC supermarket'],
-            ['jenis_pengeluaran' => 'listrik', 'nominal' => 1800000, 'keterangan' => 'Listrik operasional freezer dan showcase pendingin minuman'],
-            ['jenis_pengeluaran' => 'sewa', 'nominal' => 20000000, 'keterangan' => 'Biaya perpanjangan sewa ruko toko DailyCarts semester ini'],
-            ['jenis_pengeluaran' => 'gaji', 'nominal' => 4500000, 'keterangan' => 'Gaji bulanan kasir dan pramuniaga toko'],
-            ['jenis_pengeluaran' => 'gaji', 'nominal' => 3500000, 'keterangan' => 'Gaji kurir layanan pesan antar DailyCarts'],
-            ['jenis_pengeluaran' => 'operasional', 'nominal' => 450000, 'keterangan' => 'Pembelian roll kertas struk thermal printer kasir dan kantong belanja ramah lingkungan'],
-            ['jenis_pengeluaran' => 'operasional', 'nominal' => 550000, 'keterangan' => 'Bahan bakar bensin motor delivery kurir toko'],
-            ['jenis_pengeluaran' => 'operasional', 'nominal' => 750000, 'keterangan' => 'Perawatan rutin barcode scanner dan komputer kasir'],
-            ['jenis_pengeluaran' => 'operasional', 'nominal' => 600000, 'keterangan' => 'Tagihan langganan internet Wi-Fi dan sistem Cloud POS toko'],
-        ];
+        $faker = Faker::create('id_ID');
 
-        foreach ($pengeluaranList as $item) {
-            PengeluaranOperasional::create([
-                'id_pengguna' => fake()->randomElement($adminIds),
-                'tanggal_pengeluaran' => fake()->dateTimeBetween('-2 months', 'now')->format('Y-m-d'),
-                'jenis_pengeluaran' => $item['jenis_pengeluaran'],
-                'nominal' => $item['nominal'],
-                'keterangan' => $item['keterangan'],
-            ]);
+        $this->command->info("Menambahkan {$total} data Pengeluaran Operasional...");
+        $bar = $this->command->getOutput()->createProgressBar($total);
+        $bar->start();
+
+        $chunkSize = 2500;
+        $remaining = $total;
+        $jenisList = ['listrik', 'sewa', 'gaji', 'operasional'];
+
+        while ($remaining > 0) {
+            $currentChunk = min($chunkSize, $remaining);
+            $batch = [];
+
+            for ($i = 0; $i < $currentChunk; $i++) {
+                $batch[] = [
+                    'id_pengguna' => $adminIds[array_rand($adminIds)],
+                    'tanggal_pengeluaran' => $faker->dateTimeBetween('-1 years', 'now')->format('Y-m-d'),
+                    'jenis_pengeluaran' => $jenisList[array_rand($jenisList)],
+                    'nominal' => rand(50, 5000) * 10000,
+                    'keterangan' => 'Biaya operasional '.$faker->sentence(),
+                ];
+            }
+
+            DB::table('pengeluaran_operasional')->insert($batch);
+            unset($batch);
+
+            $bar->advance($currentChunk);
+            $remaining -= $currentChunk;
         }
 
-        // Tambah 10 pengeluaran acak dengan factory
-        for ($i = 0; $i < 10; $i++) {
-            PengeluaranOperasional::factory()->create([
-                'id_pengguna' => fake()->randomElement($adminIds),
-            ]);
-        }
+        $bar->finish();
+        $this->command->newLine();
+        $this->command->info('Sukses! Total pengeluaran operasional sekarang: '.PengeluaranOperasional::count());
     }
 }

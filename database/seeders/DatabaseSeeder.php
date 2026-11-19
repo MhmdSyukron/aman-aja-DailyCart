@@ -21,7 +21,7 @@ class DatabaseSeeder extends Seeder
             PromoSeeder::class,
             ProdukSeeder::class,
             TransaksiPembelianSeeder::class,
-            TransaksiPenjualanSeeder::class,
+            OrderSeeder::class,
             PengirimanSeeder::class,
             PengeluaranOperasionalSeeder::class,
         ]);
