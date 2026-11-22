@@ -38,7 +38,7 @@ class Promo extends Model
     // @dbml-sync:relations
     public function transaksiPenjualans()
     {
-        return $this->hasMany(TransaksiPenjualan::class, 'id_promo', 'id_promo');
+        return $this->hasMany(Order::class, 'id_promo', 'id_promo');
     }
 
     // @enddbml-sync:relations

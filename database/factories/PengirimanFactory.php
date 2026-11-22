@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Order;
 use App\Models\Pengguna;
 use App\Models\Pengiriman;
-use App\Models\TransaksiPenjualan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -20,7 +20,7 @@ class PengirimanFactory extends Factory
     public function definition(): array
     {
         return [
-            'id_penjualan' => TransaksiPenjualan::factory(),
+            'id_penjualan' => Order::factory(),
             'id_kurir' => Pengguna::factory(),
             'alamat_tujuan' => fake()->address(),
             'nomor_resi' => 'RESI-'.fake()->unique()->regexify('[A-Z0-9]{10}'),

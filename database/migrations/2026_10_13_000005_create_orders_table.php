@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up()
     {
-        Schema::create('transaksi_penjualan', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->increments('id_penjualan')->nullable();
             $table->string('nomor_transaksi')->unique();
             $table->timestamp('tanggal_penjualan');
@@ -26,6 +26,6 @@ return new class extends Migration
 
     public function down()
     {
-        Schema::dropIfExists('transaksi_penjualan');
+        Schema::dropIfExists('orders');
     }
 };

@@ -37,7 +37,7 @@ class Pengguna extends Model
     // @dbml-sync:relations
     public function transaksiPenjualans()
     {
-        return $this->hasMany(TransaksiPenjualan::class, 'id_pelanggan', 'id_pengguna');
+        return $this->hasMany(Order::class, 'id_pelanggan', 'id_pengguna');
     }
 
     public function transaksiPembelians()

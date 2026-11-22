@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\DetailPenjualan;
+use App\Models\Order;
 use App\Models\Produk;
-use App\Models\TransaksiPenjualan;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -23,7 +23,7 @@ class DetailPenjualanFactory extends Factory
         $harga = fake()->numberBetween(20, 500) * 1000;
 
         return [
-            'id_penjualan' => TransaksiPenjualan::factory(),
+            'id_penjualan' => Order::factory(),
             'id_produk' => Produk::factory(),
             'jumlah' => $jumlah,
             'harga_satuan' => $harga,

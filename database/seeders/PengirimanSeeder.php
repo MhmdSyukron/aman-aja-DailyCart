@@ -2,7 +2,7 @@
 
 namespace Database\Seeders;
 
-use App\Models\Orders;
+use App\Models\Order;
 use App\Models\Pengguna;
 use App\Models\Pengiriman;
 use Faker\Factory as Faker;
@@ -24,7 +24,7 @@ class PengirimanSeeder extends Seeder
 
         // Ambil order yang belum memiliki pengiriman
         $usedOrderIds = Pengiriman::pluck('id_penjualan')->all();
-        $availableOrderIds = Orders::whereNotIn('id_penjualan', $usedOrderIds)
+        $availableOrderIds = Order::whereNotIn('id_penjualan', $usedOrderIds)
             ->where('status_transaksi', '!=', 'batal')
             ->take($total)
             ->pluck('id_penjualan')

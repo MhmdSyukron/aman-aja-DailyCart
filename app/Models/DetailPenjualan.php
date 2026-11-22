@@ -36,7 +36,7 @@ class DetailPenjualan extends Model
     // @dbml-sync:relations
     public function transaksiPenjualan()
     {
-        return $this->belongsTo(TransaksiPenjualan::class, 'id_penjualan', 'id_penjualan');
+        return $this->belongsTo(Order::class, 'id_penjualan', 'id_penjualan');
     }
 
     public function produk()

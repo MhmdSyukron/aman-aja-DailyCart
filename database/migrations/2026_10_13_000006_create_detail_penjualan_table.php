@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('detail_penjualan', function (Blueprint $table) {
             $table->increments('id_detail_penjualan')->nullable();
             $table->unsignedInteger('id_penjualan');
-            $table->foreign('id_penjualan')->references('id_penjualan')->on('transaksi_penjualan');
+            $table->foreign('id_penjualan')->references('id_penjualan')->on('orders');
             $table->unsignedInteger('id_produk');
             $table->foreign('id_produk')->references('id_produk')->on('produk');
             $table->integer('jumlah');

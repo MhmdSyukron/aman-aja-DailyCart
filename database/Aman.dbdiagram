@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "4.0.0",
   "darkMode": true,
   "gridEnabling": false,
   "currentViewName": null,
@@ -44,7 +44,7 @@
         "y": 9.481284533342375
       },
       {
-        "name": "transaksi_penjualan",
+        "name": "orders",
         "schemaName": "public",
         "x": 943.8138671874999,
         "y": 744
@@ -72,6 +72,30 @@
         "schemaName": "public",
         "x": 12,
         "y": 12
+      },
+      {
+        "name": "t",
+        "schemaName": "public",
+        "x": 12,
+        "y": 1380.4641068769633
+      },
+      {
+        "name": "te",
+        "schemaName": "public",
+        "x": 12,
+        "y": 1380.4641068769633
+      },
+      {
+        "name": "tes",
+        "schemaName": "public",
+        "x": 12,
+        "y": 1380.4641068769633
+      },
+      {
+        "name": "test",
+        "schemaName": "public",
+        "x": 12,
+        "y": 1380.4641068769633
       }
     ],
     "tableGroupCollapseStates": [],
@@ -162,7 +186,7 @@
         "secondFieldNames": [
           "id_pelanggan"
         ],
-        "secondTableName": "transaksi_penjualan",
+        "secondTableName": "orders",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
@@ -177,7 +201,7 @@
         "secondFieldNames": [
           "id_kasir"
         ],
-        "secondTableName": "transaksi_penjualan",
+        "secondTableName": "orders",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
@@ -186,7 +210,7 @@
         "firstFieldNames": [
           "id_penjualan"
         ],
-        "firstTableName": "transaksi_penjualan",
+        "firstTableName": "orders",
         "firstSchemaName": "public",
         "firstRelation": "1",
         "secondFieldNames": [
@@ -216,7 +240,7 @@
         "firstFieldNames": [
           "id_penjualan"
         ],
-        "firstTableName": "transaksi_penjualan",
+        "firstTableName": "orders",
         "firstSchemaName": "public",
         "firstRelation": "1",
         "secondFieldNames": [
@@ -267,12 +291,75 @@
         "secondFieldNames": [
           "id_promo"
         ],
-        "secondTableName": "transaksi_penjualan",
+        "secondTableName": "orders",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_pengguna"
+        ],
+        "firstTableName": "pengguna",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id_pengguna"
+        ],
+        "secondTableName": "t",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_pengguna"
+        ],
+        "firstTableName": "pengguna",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id_pengguna"
+        ],
+        "secondTableName": "te",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_pengguna"
+        ],
+        "firstTableName": "pengguna",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id_pengguna"
+        ],
+        "secondTableName": "tes",
+        "secondSchemaName": "public",
+        "secondRelation": "*",
+        "checkPoints": []
+      },
+      {
+        "firstFieldNames": [
+          "id_pengguna"
+        ],
+        "firstTableName": "pengguna",
+        "firstSchemaName": "public",
+        "firstRelation": "1",
+        "secondFieldNames": [
+          "id_pengguna"
+        ],
+        "secondTableName": "test",
         "secondSchemaName": "public",
         "secondRelation": "*",
         "checkPoints": []
       }
-    ]
+    ],
+    "elementPositions": [],
+    "groupCollapseStates": [],
+    "linkPaths": []
   },
   "views": {}
 }

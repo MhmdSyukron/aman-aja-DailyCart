@@ -43,7 +43,7 @@ Table promo {
   status_aktif varchar(20) [not null, default: 'aktif']
 }
 
-Table transaksi_penjualan {
+Table orders {
   id_penjualan int [pk, increment]
   nomor_transaksi varchar(50) [unique, not null]
   tanggal_penjualan datetime [not null]
@@ -56,7 +56,7 @@ Table transaksi_penjualan {
 
 Table detail_penjualan {
   id_detail_penjualan int [pk, increment]
-  id_penjualan int [ref: > transaksi_penjualan.id_penjualan, not null]
+  id_penjualan int [ref: > orders.id_penjualan, not null]
   id_produk int [ref: > produk.id_produk, not null]
   jumlah int [not null]
   harga_satuan decimal(12,2) [not null]
@@ -83,7 +83,7 @@ Table detail_pembelian {
 
 Table pengiriman {
   id_pengiriman int [pk, increment]
-  id_penjualan int [ref: > transaksi_penjualan.id_penjualan, not null]
+  id_penjualan int [ref: > orders.id_penjualan, not null]
   id_kurir int [ref: > pengguna.id_pengguna, note: 'kurir bertugas']
   alamat_tujuan text [not null]
   nomor_resi varchar(50)
