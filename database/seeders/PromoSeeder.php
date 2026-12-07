@@ -14,7 +14,7 @@ class PromoSeeder extends Seeder
         // ================================================================
         // SILAKAN UBAH JUMLAH DATA DUMMY PROMO DI SINI:
         // ================================================================
-        $total = 30; // Tinggal ubah angka ini sesuka Anda
+        $total = 100; // Tinggal ubah angka ini sesuka Anda
         // ================================================================
 
         $promos = [

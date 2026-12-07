@@ -99,3 +99,4 @@ Table pengeluaran_operasional {
   nominal decimal(12,2) [not null]
   keterangan text [not null]
 }
+
