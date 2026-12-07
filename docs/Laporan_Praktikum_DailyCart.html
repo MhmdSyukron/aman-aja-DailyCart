@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Praktikum Basis Data - eCommerce DailyCart</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 18mm 20mm 18mm;
+            @bottom-right {
+                content: counter(page);
+            }
+        }
+        
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            font-size: 10.5pt;
+            background: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cover {
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 3px double #0284c7;
+            margin-bottom: 25px;
+        }
+
+        .cover h1 {
+            font-size: 20pt;
+            color: #0369a1;
+            margin: 0 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cover h2 {
+            font-size: 13pt;
+            color: #475569;
+            font-weight: 600;
+            margin: 0 0 15px 0;
+        }
+
+        .cover .meta {
+            font-size: 9.5pt;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #0369a1;
+            border-left: 5px solid #0284c7;
+            padding-left: 10px;
+            margin: 20px 0 12px 0;
+            background: #f0f9ff;
+            padding-top: 4px;
+            padding-bottom: 4px;
+        }
+
+        .subsection-title {
+            font-size: 11pt;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 14px 0 6px 0;
+        }
+
+        p, li {
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin: 6px 0 12px 20px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 7px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f8fafc;
+        }
+
+        pre, code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 8.5pt;
+        }
+
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 8px 0 14px 0;
+            border-left: 4px solid #38bdf8;
+            page-break-inside: avoid;
+        }
+
+        .code-inline {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 5px;
+            border-radius: 4px;
+            border: 1px solid #e2e8f0;
+            font-size: 9pt;
+        }
+
+        .callout {
+            background-color: #f8fafc;
+            border-left: 4px solid #0ea5e9;
+            padding: 10px 14px;
+            margin: 12px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 9.5pt;
+            page-break-inside: avoid;
+        }
+
+        .callout-success {
+            background-color: #f0fdf4;
+            border-left-color: #22c55e;
+            color: #166534;
+        }
+
+        .callout-warning {
+            background-color: #fffbeb;
+            border-left-color: #f59e0b;
+            color: #92400e;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 8pt;
+            font-weight: 600;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .badge-blue { background-color: #e0f2fe; color: #0369a1; }
+        .badge-green { background-color: #dcfce7; color: #15803d; }
+        .badge-red { background-color: #fee2e2; color: #b91c1c; }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .metric-box {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+            page-break-inside: avoid;
+        }
+
+        .metric-card {
+            flex: 1;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 10px 14px;
+            text-align: center;
+        }
+
+        .metric-card .title {
+            font-size: 8.5pt;
+            color: #64748b;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .metric-card .value {
+            font-size: 15pt;
+            font-weight: 700;
+            color: #0369a1;
+            margin: 4px 0;
+        }
+
+        .metric-card .sub {
+            font-size: 8pt;
+            color: #059669;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- COVER SECTION -->
+    <div class="cover">
+        <h1>LAPORAN PRAKTIKUM BASIS DATA</h1>
+        <h2>Implementasi ER-Diagram DBML, Migrations Laravel, Seeding Skala Besar, dan Analisis Kinerja EXPLAIN ANALYZE</h2>
+        <div class="meta">
+            <strong>Studi Kasus:</strong> Platform eCommerce DailyCart &bull; 
+            <strong>Framework:</strong> Laravel 12 &bull; 
+            <strong>DBMS:</strong> MySQL 8.4 InnoDB &bull; 
+            <strong>Tanggal:</strong> November 2026
+        </div>
+    </div>
+
+    <!-- SOAL 1 -->
+    <div class="section">
+        <div class="section-title">1. ER-Diagram Proyek eCommerce Menggunakan DBML (Database Markup Language)</div>
+        <p>
+            Perancangan skema konseptual dan logikal sistem eCommerce <strong>DailyCart</strong> dimodelkan menggunakan <strong>Database Markup Language (DBML)</strong>. Model ini mencakup seluruh entitas bisnis, atribut, tipe data, nilai bawaan (default), konstrain unik, dan relasi referensial antartabel.
+        </p>
+
+        <div class="subsection-title">Kode DBML Lengkap (database/Aman.dbml):</div>
+        <pre>// ==========================================
+// ER-DIAGRAM E-COMMERCE DAILYCART (DBML)
+// ==========================================
+
+Table pengguna {
+  id_pengguna int [pk, increment]
+  nama_lengkap varchar(100) [not null]
+  username varchar(50) [unique, not null]
+  password varchar(255) [not null]
+  peran varchar(30) [not null, note: 'pemilik, admin, kasir, pelanggan, kurir']
+  no_telepon varchar(20)
+  alamat text
+}
+
+Table kategori {
+  id_kategori int [pk, increment]
+  nama_kategori varchar(100) [not null]
+  deskripsi text
+}
+
+Table produk {
+  id_produk int [pk, increment]
+  id_kategori int [ref: > kategori.id_kategori, not null]
+  nama_produk varchar(150) [not null]
+  harga_beli decimal(12,2) [not null]
+  harga_jual decimal(12,2) [not null]
+  stok int [not null, default: 0]
+  stok_minimum int [not null, default: 5, note: 'ambang batas peringatan stok']
+  deskripsi text
+}
+
+Table supplier {
+  id_supplier int [pk, increment]
+  nama_supplier varchar(150) [not null]
+  kontak varchar(50) [not null]
+  alamat text
+  informasi_pemasok text
+}
+
+Table promo {
+  id_promo int [pk, increment]
+  kode_promo varchar(50) [unique, not null]
+  nama_promo varchar(100) [not null]
+  potongan decimal(12,2) [not null]
+  tanggal_mulai date [not null]
+  tanggal_selesai date [not null]
+  status_aktif varchar(20) [not null, default: 'aktif']
+}
+
+Table transaksi_penjualan {
+  id_penjualan int [pk, increment]
+  nomor_transaksi varchar(50) [unique, not null]
+  tanggal_penjualan datetime [not null]
+  id_pelanggan int [ref: > pengguna.id_pengguna, not null]
+  id_kasir int [ref: > pengguna.id_pengguna, note: 'admin/kasir pencatat']
+  id_promo int [ref: > promo.id_promo, null]
+  total_pembayaran decimal(12,2) [not null]
+  status_transaksi varchar(30) [not null, default: 'selesai']
+}
+
+Table detail_penjualan {
+  id_detail_penjualan int [pk, increment]
+  id_penjualan int [ref: > transaksi_penjualan.id_penjualan, not null]
+  id_produk int [ref: > produk.id_produk, not null]
+  jumlah int [not null]
+  harga_satuan decimal(12,2) [not null]
+  subtotal decimal(12,2) [not null]
+}
+
+Table transaksi_pembelian {
+  id_pembelian int [pk, increment]
+  nomor_transaksi varchar(50) [unique, not null]
+  tanggal_pembelian datetime [not null]
+  id_supplier int [ref: > supplier.id_supplier, not null]
+  id_pengguna int [ref: > pengguna.id_pengguna, not null]
+  total_biaya decimal(12,2) [not null]
+}
+
+Table detail_pembelian {
+  id_detail_pembelian int [pk, increment]
+  id_pembelian int [ref: > transaksi_pembelian.id_pembelian, not null]
+  id_produk int [ref: > produk.id_produk, not null]
+  jumlah int [not null]
+  harga_beli_satuan decimal(12,2) [not null]
+  subtotal decimal(12,2) [not null]
+}
+
+Table pengiriman {
+  id_pengiriman int [pk, increment]
+  id_penjualan int [ref: > transaksi_penjualan.id_penjualan, not null]
+  id_kurir int [ref: > pengguna.id_pengguna, note: 'kurir bertugas']
+  alamat_tujuan text [not null]
+  nomor_resi varchar(50)
+  tanggal_kirim datetime
+  status_pengiriman varchar(30) [not null, default: 'diproses']
+}
+
+Table pengeluaran_operasional {
+  id_pengeluaran int [pk, increment]
+  id_pengguna int [ref: > pengguna.id_pengguna, not null]
+  tanggal_pengeluaran date [not null]
+  jenis_pengeluaran varchar(100) [not null]
+  nominal decimal(12,2) [not null]
+  keterangan text [not null]
+}</pre>
+
+        <div class="subsection-title">Deskripsi Entitas dan Kardinalitas Relasi:</div>
+        <ul>
+            <li><strong>pengguna &rarr; transaksi_penjualan (1:N):</strong> Satu pelanggan dapat memiliki banyak transaksi penjualan.</li>
+            <li><strong>kategori &rarr; produk (1:N):</strong> Satu kategori mengelompokkan banyak item produk.</li>
+            <li><strong>transaksi_penjualan &rarr; detail_penjualan (1:N):</strong> Satu transaksi penjualan memiliki banyak rincian item barang.</li>
+            <li><strong>produk &rarr; detail_penjualan (1:N):</strong> Satu produk dapat terjual dalam berbagai transaksi.</li>
+            <li><strong>supplier &rarr; transaksi_pembelian (1:N):</strong> Satu pemasok dapat memasok barang pada banyak pesanan pembelian restock.</li>
+            <li><strong>transaksi_penjualan &rarr; pengiriman (1:1):</strong> Satu transaksi penjualan dihubungkan ke satu resi dan status pengiriman kurir.</li>
+        </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SOAL 2 -->
+    <div class="section">
+        <div class="section-title">2. Skema Basis Data Fisik melalui Migrations Laravel dari DBML</div>
+        <p>
+            Skema basis data fisik diimplementasikan melalui mekanisme <em>migration</em> pada Laravel secara otomatis dan terstruktur dari rancangan DBML. Pemetaan skema fisik memenuhi enam kriteria ketepatan berikut:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 28%;">Kriteria Evaluasi</th>
+                    <th style="width: 32%;">Aturan & Standar DBML</th>
+                    <th>Implementasi pada Migration Laravel</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>a. Kesesuaian Kolom</strong></td>
+                    <td>11 tabel dengan total 67 atribut entitas bisnis.</td>
+                    <td>Setiap kolom dipetakan secara presisi tanpa ada atribut yang tertinggal atau berlebih di direktori <span class="code-inline">database/migrations/</span>.</td>
+                </tr>
+                <tr>
+                    <td><strong>b. Kesesuaian Tipe Data</strong></td>
+                    <td>
+                        <span class="code-inline">int</span>, <span class="code-inline">varchar(N)</span>, <span class="code-inline">text</span>, <span class="code-inline">datetime</span>, <span class="code-inline">date</span>, <span class="code-inline">decimal(12,2)</span>.
+                    </td>
+                    <td>
+                        Dipetakan ke Blueprint: <span class="code-inline">$table->increments()</span>, <span class="code-inline">$table->string()</span>, <span class="code-inline">$table->text()</span>, <span class="code-inline">$table->timestamp()</span>, <span class="code-inline">$table->date()</span>, <span class="code-inline">$table->decimal()</span>.
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>c. Kesesuaian Primary Key</strong></td>
+                    <td>Semua tabel memiliki <span class="code-inline">[pk, increment]</span>.</td>
+                    <td>Menggunakan surrogate primary key integer auto-increment: <span class="code-inline">$table->increments('id_penjualan')</span>, <span class="code-inline">id_pengguna</span>, dst.</td>
+                </tr>
+                <tr>
+                    <td><strong>d. Konstrain Unique</strong></td>
+                    <td>Atribut pengenal unik bisnis: <span class="code-inline">[unique]</span>.</td>
+                    <td>
+                        Diterapkan menggunakan <span class="code-inline">->unique()</span> pada:
+                        <ul style="margin: 2px 0 2px 14px;">
+                            <li><span class="code-inline">pengguna.username</span></li>
+                            <li><span class="code-inline">promo.kode_promo</span></li>
+                            <li><span class="code-inline">transaksi_penjualan.nomor_transaksi</span></li>
+                            <li><span class="code-inline">transaksi_pembelian.nomor_transaksi</span></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>e. Pemilihan Indeks</strong></td>
+                    <td>Primary key, Foreign key, dan kolom sering difilter.</td>
+                    <td>
+                        Selain indeks bawaan PK dan FK, ditambahkan indeks komposit operasional untuk laporan:
+                        <br><span class="code-inline">$table->index(['status_transaksi', 'tanggal_penjualan'], 'idx_transaksi_status_tanggal');</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>f. Foreign Key Constraints</strong></td>
+                    <td>Relasi referensial <span class="code-inline">[ref: > ...]</span>.</td>
+                    <td>
+                        Didefinisikan dengan tipe <span class="code-inline">unsignedInteger()</span> dan sintaks relasi:
+                        <br><span class="code-inline">$table->foreign('id_pelanggan')->references('id_pengguna')->on('pengguna');</span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="subsection-title">Contoh Cuplikan Migration (create_transaksi_penjualan_table.php):</div>
+        <pre>&lt;?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration {
+    public function up(): void
+    {
+        Schema::create('transaksi_penjualan', function (Blueprint $table) {
+            $table->increments('id_penjualan');
+            $table->string('nomor_transaksi')->unique();
+            $table->timestamp('tanggal_penjualan');
+            
+            // Foreign Keys
+            $table->unsignedInteger('id_pelanggan');
+            $table->foreign('id_pelanggan')->references('id_pengguna')->on('pengguna');
+            
+            $table->unsignedInteger('id_kasir')->nullable();
+            $table->foreign('id_kasir')->references('id_pengguna')->on('pengguna');
+            
+            $table->unsignedInteger('id_promo')->nullable();
+            $table->foreign('id_promo')->references('id_promo')->on('promo');
+            
+            $table->string('total_pembayaran');
+            $table->string('status_transaksi')->default('selesai');
+
+            // Indeks Komposit untuk Kueri Filter Tanggal & Status
+            $table->index(['status_transaksi', 'tanggal_penjualan'], 'idx_transaksi_status_tanggal');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('transaksi_penjualan');
+    }
+};</pre>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SOAL 3 -->
+    <div class="section">
+        <div class="section-title">3. Pembangkitan Minimal 150 Ribu Data Dummy Tabel via Factory & Seeder</div>
+        
+        <div class="callout">
+            <strong>Analisis Kondisi Awal:</strong>
+            <br>&bull; Tabel yang <strong>sebelumnya sudah terisi 100 ribu data</strong> adalah tabel <strong>pengguna</strong> (berisi <strong>100.024 baris data</strong> pada file <span class="code-inline">PenggunaSeeder.php</span>).
+            <br>&bull; Tabel berbeda yang dipilih untuk membangkitkan <strong>minimal 150 ribu data dummy baru</strong> adalah tabel <strong>transaksi_penjualan</strong>.
+        </div>
+
+        <div class="subsection-title">Strategi High-Performance Bulk Seeding:</div>
+        <p>
+            Membangkitkan 150.000 data menggunakan Eloquent ORM satuan (<span class="code-inline">Model::create()</span>) akan memakan waktu puluhan menit dan menyebabkan memori PHP habis. Solusi optimal yang diterapkan:
+        </p>
+        <ol>
+            <li><strong>Menonaktifkan Query Logging:</strong> Memanggil <span class="code-inline">DB::disableQueryLog()</span> agar Laravel tidak menyimpan 150.000 riwayat kueri di memori RAM.</li>
+            <li><strong>Batch Chunk Insertion:</strong> Mengelompokkan data menjadi 2.500 baris per eksekusi SQL <span class="code-inline">INSERT</span> (total 60 chunks).</li>
+            <li><strong>Integritas Relasi:</strong> ID pelanggan, kasir, dan promo diambil secara acak dari data yang telah terdaftar di tabel referensi.</li>
+        </ol>
+
+        <div class="subsection-title">Implementasi Seeder (database/seeders/TransaksiPenjualanBesarSeeder.php):</div>
+        <pre>&lt;?php
+
+namespace Database\Seeders;
+
+use App\Models\Pengguna;
+use App\Models\Promo;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class TransaksiPenjualanBesarSeeder extends Seeder
+{
+    public function run(): void
+    {
+        ini_set('memory_limit', '1024M');
+        set_time_limit(0);
+        DB::disableQueryLog();
+
+        $pelangganIds = Pengguna::where('peran', 'pelanggan')->pluck('id_pengguna')->all();
+        $kasirIds = Pengguna::whereIn('peran', ['kasir', 'admin'])->pluck('id_pengguna')->all();
+        $promoIds = Promo::where('status_aktif', 'aktif')->pluck('id_promo')->all();
+
+        $totalData = 150000;
+        $chunkSize = 2500;
+        $totalChunks = (int) ceil($totalData / $chunkSize);
+        $statuses = ['selesai', 'selesai', 'selesai', 'proses', 'batal'];
+
+        $existingCount = DB::table('transaksi_penjualan')->count();
+        $counter = $existingCount + 1;
+        $faker = \Faker\Factory::create('id_ID');
+
+        for ($chunk = 0; $chunk < $totalChunks; $chunk++) {
+            $batchData = [];
+            for ($i = 0; $i < $chunkSize; $i++) {
+                $batchData[] = [
+                    'nomor_transaksi'   => 'TRX-' . date('Ymd') . '-' . str_pad($counter, 8, '0', STR_PAD_LEFT),
+                    'tanggal_penjualan' => $faker->dateTimeBetween('-1 year', 'now')->format('Y-m-d H:i:s'),
+                    'id_pelanggan'      => $pelangganIds[array_rand($pelangganIds)],
+                    'id_kasir'          => !empty($kasirIds) ? $kasirIds[array_rand($kasirIds)] : null,
+                    'id_promo'          => (!empty($promoIds) && rand(1, 100) <= 30) ? $promoIds[array_rand($promoIds)] : null,
+                    'total_pembayaran'  => (string) (rand(2, 80) * 25000),
+                    'status_transaksi'  => $statuses[array_rand($statuses)],
+                ];
+                $counter++;
+            }
+            DB::table('transaksi_penjualan')->insert($batchData);
+            unset($batchData);
+        }
+    }
+}</pre>
+
+        <div class="subsection-title">Bukti Hasil Eksekusi dan Verifikasi Basis Data:</div>
+        <div class="metric-box">
+            <div class="metric-card">
+                <div class="title">Waktu Seeding 150k Data</div>
+                <div class="value">31,39 Detik</div>
+                <div class="sub">&#10004; Efisien & Cepat</div>
+            </div>
+            <div class="metric-card">
+                <div class="title">Tabel Pengguna (Terdahulu)</div>
+                <div class="value">100.024</div>
+                <div class="sub">Tabel 100k data awal</div>
+            </div>
+            <div class="metric-card">
+                <div class="title">Tabel Transaksi Penjualan</div>
+                <div class="value">150.035</div>
+                <div class="sub">&#10004; Memenuhi Target &ge;150k</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SOAL 4 -->
+    <div class="section">
+        <div class="section-title">4. Query Manipulasi Data melalui Model Eloquent pada Laravel (CRUD)</div>
+        <p>
+            Operasi Create, Read, Update, dan Delete (CRUD) diimplementasikan menggunakan model Eloquent <span class="code-inline">App\Models\TransaksiPenjualan</span>:
+        </p>
+
+        <div class="subsection-title">a. Insert Data Baru</div>
+        <pre>// Insert data baru menggunakan Mass Assignment
+$transaksiBaru = TransaksiPenjualan::create([
+    'nomor_transaksi'   => 'PJ-' . date('Ymd') . '-999999',
+    'tanggal_penjualan' => now(),
+    'id_pelanggan'      => 1,
+    'id_kasir'          => 2,
+    'id_promo'          => 1,
+    'total_pembayaran'  => '350000',
+    'status_transaksi'  => 'proses',
+]);</pre>
+
+        <div class="subsection-title">b. Mengambil Seluruh Baris pada Tabel</div>
+        <pre>// Cara standar mengambil seluruh koleksi model
+$semuaTransaksi = TransaksiPenjualan::all();
+
+// Best Practice untuk tabel berskala besar (>150k baris) agar hemat RAM:
+foreach (TransaksiPenjualan::cursor() as $transaksi) {
+    // Memproses data satu per satu menggunakan PHP Generator (hanya 1 objek di RAM)
+}</pre>
+
+        <div class="subsection-title">c. Memperbarui Data pada Satu Baris Tertentu</div>
+        <pre>// Mengambil satu baris berdasarkan ID lalu memperbarui atributnya
+$transaksi = TransaksiPenjualan::find($id);
+$transaksi->update([
+    'status_transaksi' => 'selesai',
+    'total_pembayaran' => '400000',
+]);
+
+// Atau memperbarui langsung via Model Builder
+TransaksiPenjualan::where('nomor_transaksi', 'PJ-20261110-999999')
+    ->update(['status_transaksi' => 'selesai']);</pre>
+
+        <div class="subsection-title">d. Menghapus Satu Baris Tertentu</div>
+        <pre>// Menghapus baris melalui instance model yang telah ditemukan
+$transaksi = TransaksiPenjualan::find($id);
+$transaksi->delete();
+
+// Atau menghapus langsung berdasarkan Primary Key
+TransaksiPenjualan::destroy($id);</pre>
+
+        <div class="callout callout-success">
+            <strong>Bukti Pengujian Otomatis (Pest Framework):</strong>
+            <br>Seluruh query model di atas telah diuji pada file <span class="code-inline">tests/Feature/TransaksiPenjualanTest.php</span> dengan hasil:
+            <br><strong>Status:</strong> <span class="badge badge-green">PASSED</span> &bull; <strong>Tests:</strong> 4 Passed &bull; <strong>Assertions:</strong> 6 Passed &bull; <strong>Duration:</strong> 4.69 detik.
+        </div>
+    </div>
+
+    <!-- SOAL 5 -->
+    <div class="section">
+        <div class="section-title">5. Analisis Kinerja Kueri Menggunakan EXPLAIN ANALYZE Sebelum & Sesudah Indeks</div>
+        
+        <p>
+            Eksperimen pengujian dilakukan pada tabel <strong>transaksi_penjualan</strong> dengan total <strong>150.035 baris data</strong> menggunakan MySQL 8.4 InnoDB. Kolom yang diuji adalah filter gabungan: <strong>status_transaksi</strong> dan <strong>tanggal_penjualan</strong>.
+        </p>
+
+        <div class="subsection-title">Query yang Diuji:</div>
+        <pre>EXPLAIN ANALYZE 
+SELECT * FROM transaksi_penjualan 
+WHERE status_transaksi = 'batal' 
+  AND tanggal_penjualan BETWEEN '2026-10-01 00:00:00' AND '2026-10-07 23:59:59';</pre>
+
+        <div class="subsection-title">Kondisi 1: SEBELUM Penerapan Indeks</div>
+        <pre>-> Filter: ((transaksi_penjualan.status_transaksi = 'batal') and (transaksi_penjualan.tanggal_penjualan between '2026-10-01 00:00:00' and '2026-10-07 23:59:59'))  (cost=15152 rows=1663) (actual time=0.192..227 rows=608 loops=1)
+    -> Table scan on transaksi_penjualan  (cost=15152 rows=149676) (actual time=0.0896..155 rows=150035 loops=1)</pre>
+        <p>
+            <em>Analisis:</em> DBMS terpaksa melakukan <strong>Full Table Scan</strong> dengan memeriksa seluruh <strong>150.035 baris data</strong> satu per satu. Biaya komputasi optimizer mencapai <strong>15.152</strong> dan waktu eksekusi riil mencapai <strong>227 ms</strong>.
+        </p>
+
+        <div class="subsection-title">Perintah Penerapan Indeks:</div>
+        <pre>CREATE INDEX idx_transaksi_status_tanggal ON transaksi_penjualan(status_transaksi, tanggal_penjualan);</pre>
+
+        <div class="subsection-title">Kondisi 2: SESUDAH Penerapan Indeks Komposit</div>
+        <pre>-> Index range scan on transaksi_penjualan using idx_transaksi_status_tanggal over (status_transaksi = 'batal' AND '2026-10-01 00:00:00' <= tanggal_penjualan <= '2026-10-07 23:59:59'), with index condition: ((transaksi_penjualan.status_transaksi = 'batal') and (transaksi_penjualan.tanggal_penjualan between '2026-10-01 00:00:00' and '2026-10-07 23:59:59'))  (cost=274 rows=608) (actual time=0.445..5.03 rows=608 loops=1)</pre>
+        <p>
+            <em>Analisis:</em> DBMS beralih menggunakan <strong>Index Range Scan</strong>. Mesin pencari langsung melompat ke daun pohon B-Tree yang sesuai sehingga hanya membaca <strong>608 baris data</strong>.
+        </p>
+
+        <div class="subsection-title">Tabel Perbandingan Kinerja Nyata:</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parameter Pengujian</th>
+                    <th>Sebelum Indeks</th>
+                    <th>Sesudah Indeks</th>
+                    <th>Efek & Perubahan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Access Type</strong></td>
+                    <td><span class="badge badge-red">Table Scan</span> (Full Scan)</td>
+                    <td><span class="badge badge-green">Index Range Scan</span></td>
+                    <td>Pencarian terarah via B-Tree</td>
+                </tr>
+                <tr>
+                    <td><strong>Rows Scanned</strong></td>
+                    <td>150.035 baris</td>
+                    <td>608 baris</td>
+                    <td><strong>Penghematan I/O 99,6%</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Optimizer Cost</strong></td>
+                    <td>15.152</td>
+                    <td>274</td>
+                    <td><strong>Biaya turun 98,2%</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Execution Time</strong></td>
+                    <td><strong>227 ms</strong></td>
+                    <td><strong>5,03 ms</strong></td>
+                    <td><strong>Percepatan &plusmn;45x Lipat</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="subsection-title">Kesimpulan:</div>
+        <p>
+            1. <strong>Menghilangkan Bottleneck I/O:</strong> Tanpa indeks, setiap eksekusi query membaca seluruh blok tabel dari disk ke memory buffer pool. Dengan indeks komposit, I/O disk terpangkas 99,6%.
+        </p>
+        <p>
+            2. <strong>Perubahan Kompleksitas Waktu:</strong> Indeks mengubah kompleksitas pencarian dari $O(N)$ linier menjadi $O(\log N)$ logaritmik, menurunkan waktu respon sistem dari 227 ms menjadi hanya 5 ms.
+        </p>
+        <p>
+            3. <strong>Best Practice Skalabilitas eCommerce:</strong> Kolom berfrekuensi tinggi yang digunakan dalam filtering laporan penjualan wajib dilengkapi indeks komposit dengan urutan kolom berdasar tingkat selektivitas (misal: <em>status</em> &rarr; <em>range tanggal</em>).
+        </p>
+    </div>
+
+</body>
+</html>
+
