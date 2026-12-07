@@ -18,7 +18,7 @@ class ProdukSeeder extends Seeder
         // ================================================================
         // SILAKAN UBAH JUMLAH DATA DUMMY PRODUK DI SINI:
         // ================================================================
-        $total = 1000; // Tinggal ubah angka ini sesuka Anda
+        $total = 15000; // Tinggal ubah angka ini sesuka Anda
         // ================================================================
 
         // Pastikan kategori sudah ada
